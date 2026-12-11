@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#3b1c16" />
+    <script>
+      // Put the saved look on the page before the first paint (no flash of the wrong color).
+      // src/lib/theme.ts does the same once the app starts; colors live in src/style.css.
+      try {
+        var s = (JSON.parse(localStorage.getItem('vocab-data') || '{}') || {}).settings || {}
+        var r = document.documentElement
+        if (s.mode === 'night' || s.mode === 'light') r.dataset.mode = s.mode
+        if (['brick', 'gold', 'forest', 'ocean', 'plum'].indexOf(s.accent) >= 0) r.dataset.accent = s.accent
+      } catch (e) {}
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,8 +22,8 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Vocab</title>
-    <script type="module" crossorigin src="./assets/index-DCOCk4DQ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BEpgr6Tv.css">
+    <script type="module" crossorigin src="./assets/index-Ci7LuHfF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CiNtDfKj.css">
   </head>
   <body>
     <div id="app"></div>
