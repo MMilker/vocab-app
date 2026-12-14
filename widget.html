@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vocab widget: set it up</title>
+<style>
+  body { margin: 0; padding: 24px 20px 48px; background: #17130f; color: #ede4d5; font: 17px/1.5 ui-serif, Georgia, serif; }
+  main { max-width: 520px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 16px; color: #eaa08f; }
+  li { margin-bottom: 14px; }
+  em { display: block; color: #a99e8c; font-size: 15px; }
+  button { display: block; margin: 8px 0 0; padding: 12px 18px; border: 0; border-radius: 12px; background: #e0826f; color: #17130f; font: 700 17px ui-serif, Georgia, serif; }
+  textarea { width: 100%; height: 140px; margin-top: 8px; font: 12px ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Put the Vocab widget on your home screen</h1>
+  <ol>
+    <li>Get <b>Scriptable</b> from the App Store. It is free.</li>
+    <li>Tap this button.
+      <button id="copy" disabled>Copy the widget code</button>
+      <em id="said">You should see "Copied".</em>
+      <textarea id="code" readonly hidden></textarea>
+    </li>
+    <li>Open Scriptable and tap <b>+</b> (top right). Tap the empty page, then Paste.
+      Tap the name at the top, type <b>Vocab</b>, then tap Done.</li>
+    <li>In Scriptable, tap <b>Vocab</b>'s ▶ button (or the tile itself, then ▶).
+      <em>You should see today's word on a full page.</em></li>
+    <li>On the home screen, hold an empty spot, tap <b>Edit</b>, then <b>Add Widget</b>. Search for Scriptable,
+      swipe to the <b>long</b> one, then tap Add Widget.</li>
+    <li>Hold the new widget, tap <b>Edit Widget</b>, and set Script to <b>Vocab</b>.
+      <em>You should see today's word, what it means, and the plain words it beats.</em></li>
+  </ol>
+</main>
+<script>
+  // Fetched before the tap: iPhone only lets a page copy right when the button is tapped.
+  var button = document.getElementById('copy')
+  var said = document.getElementById('said')
+  var box = document.getElementById('code')
+  var code = ''
+  fetch('./widget.js', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(); return r.text() })
+    .then(function (text) { code = text; button.disabled = false })
+    .catch(function () { said.textContent = 'The code did not load. Check the internet and reload this page.' })
+  button.onclick = function () {
+    function byHand() {
+      box.value = code
+      box.hidden = false
+      said.textContent = 'Copying did not work. Hold inside the box, tap Select All, then Copy.'
+    }
+    if (!navigator.clipboard) return byHand()
+    navigator.clipboard.writeText(code).then(function () { said.textContent = 'Copied. Go on to step 3.' }, byHand)
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+// Vocab widget for the Scriptable app (free). Paste this whole file into a new script named Vocab.
+// It shows one word a day, in the long home-screen size. A tap shows the whole word.
+// The words come from the Vocab site; the last copy is kept on the phone for when there is no internet.
+
+const DATA_URL = 'https://mmilker.github.io/vocab-app/widget-words.json'
+
+// The app's Brick colors, light and dark. The widget follows the iPhone's setting.
+const HEX = {
+  bg: ['#f7f3ec', '#17130f'],
+  ink: ['#231c17', '#ede4d5'],
+  muted: ['#6d6357', '#a99e8c'],
+  accent: ['#9a3b2e', '#e0826f'],
+  title: ['#8a3327', '#eaa08f'],
+}
+const color = ([light, dark]) => Color.dynamic(new Color(light), new Color(dark))
+const serif = (size, style) => new Font(style ? 'Georgia-' + style : 'Georgia', size)
+
+async function loadWords() {
+  const files = FileManager.local()
+  const copy = files.joinPath(files.documentsDirectory(), 'vocab-widget-words.json')
+  try {
+    const request = new Request(DATA_URL)
+    request.timeoutInterval = 10
+    const data = await request.loadJSON()
+    if (data.words.length) {
+      files.writeString(copy, JSON.stringify(data))
+      return data.words
+    }
+  } catch (error) {
+    // No internet: fall back to the copy.
+  }
+  return files.fileExists(copy) ? JSON.parse(files.readString(copy)).words : []
+}
+
+// One word per calendar day, in the list's order.
+function todaysWord(words, now) {
+  const day = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000)
+  return words[day % words.length]
+}
+
+const where = (word) => (word.show && word.ep ? word.show + ' · ' + word.ep : word.show)
+
+function addText(parent, string, font, hex) {
+  const text = parent.addText(string)
+  text.font = font
+  text.textColor = color(hex)
+  text.lineLimit = 1
+  return text
+}
+
+function buildWidget(word) {
+  const widget = new ListWidget()
+  widget.backgroundColor = color(HEX.bg)
+  widget.setPadding(13, 16, 12, 16)
+  const tomorrow = new Date()
+  tomorrow.setHours(24, 1, 0, 0)
+  widget.refreshAfterDate = tomorrow
+
+  if (!word) {
+    const text = addText(widget, 'Vocab needs the internet once to get your words.', serif(14), HEX.ink)
+    text.lineLimit = 3
+    return widget
+  }
+  widget.url = URLScheme.forRunningScript()
+
+  const top = widget.addStack()
+  addText(top, (where(word) || 'Word of the day').toUpperCase(), serif(10.5, 'Bold'), HEX.accent)
+  top.addSpacer()
+  addText(top, 'VOCAB', serif(10.5, 'Bold'), HEX.title)
+
+  widget.addSpacer(7)
+  const head = widget.addStack()
+  head.bottomAlignContent()
+  addText(head, word.w, serif(30, 'Bold'), HEX.ink).minimumScaleFactor = 0.5
+  head.addSpacer(8)
+  addText(head, word.t, serif(13, 'Italic'), HEX.muted)
+  head.addSpacer()
+
+  widget.addSpacer(3)
+  addText(widget, word.m.replace(/\n/g, ' '), serif(14), HEX.ink).lineLimit = 2
+  widget.addSpacer()
+
+  if (word.beats.length) {
+    const foot = widget.addStack()
+    addText(foot, 'Instead of', serif(12.5), HEX.muted)
+    foot.addSpacer(4)
+    addText(foot, word.beats.join(', '), serif(12.5, 'Italic'), HEX.ink)
+    foot.addSpacer()
+  }
+  return widget
+}
+
+// The whole word, shown after a tap.
+function wordPage(word) {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  const part = (head, body) => (body ? '<h4>' + esc(head) + '</h4><p>' + esc(body) + '</p>' : '')
+  const vars = (i) => Object.entries(HEX).map(([name, pair]) => '--' + name + ':' + pair[i]).join(';')
+  const body = word
+    ? '<h1>' + esc(word.w) + '</h1><i>' + esc(word.t) + '</i>' +
+      part('Meaning', word.m) +
+      part('Instead of', word.beats.join(', ')) +
+      part('Example', word.example) +
+      (word.line ? part(where(word), '“' + word.line + '”') : '') +
+      part('Where it comes from', word.origin)
+    : '<p>Vocab needs the internet once to get your words.</p>'
+  return '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<style>:root{' + vars(0) + '}@media (prefers-color-scheme:dark){:root{' + vars(1) + '}}' +
+    'body{margin:0;padding:28px 22px;background:var(--bg);color:var(--ink);font:17px/1.45 ui-serif,Georgia,serif}' +
+    'h1{margin:0;font-size:34px;line-height:1.15}i{color:var(--muted)}p{margin:0;white-space:pre-line}' +
+    'h4{margin:20px 0 4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}</style>' + body
+}
+
+const words = await loadWords()
+const word = words.length ? todaysWord(words, new Date()) : undefined
+
+if (config.runsInWidget) {
+  Script.setWidget(buildWidget(word))
+} else {
+  const view = new WebView()
+  await view.loadHTML(wordPage(word))
+  await view.present(true)
+}
+Script.complete()

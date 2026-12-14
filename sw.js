@@ -1,8 +1,8 @@
 // Offline service worker. The build (vite.config.ts) swaps in the file list and a version stamp.
 // Plain JavaScript on purpose: it runs in the browser's background thread, outside the app bundle.
-const VERSION = "1797083037086"
+const VERSION = "1797233028033"
 const CACHE = 'vocab-' + VERSION
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./assets/index-C3i04OWR.css","./assets/index-Bw8nVDQg.js"]
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./assets/index-C3i04OWR.css","./assets/index-xAEwbBco.js"]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -37,7 +37,8 @@ self.addEventListener('fetch', (event) => {
   const saved = (what) => caches.match(what, { ignoreVary: true })
 
   // Opening the app: always serve the saved page so it starts with no internet.
-  if (request.mode === 'navigate') {
+  // The widget's set-up page is its own page, not the app.
+  if (request.mode === 'navigate' && !url.pathname.endsWith('/widget.html')) {
     event.respondWith(
       saved('./index.html')
         .then((hit) => hit || saved('./'))
