@@ -80,13 +80,7 @@ function buildWidget(word) {
   addText(widget, word.m.replace(/\n/g, ' '), serif(14), HEX.ink).lineLimit = 2
   widget.addSpacer()
 
-  if (word.beats.length) {
-    const foot = widget.addStack()
-    addText(foot, 'Instead of', serif(12.5), HEX.muted)
-    foot.addSpacer(4)
-    addText(foot, word.beats.join(', '), serif(12.5, 'Italic'), HEX.ink)
-    foot.addSpacer()
-  }
+  if (word.example) addText(widget, word.example, serif(12.5, 'Italic'), HEX.ink).lineLimit = 2
   return widget
 }
 
