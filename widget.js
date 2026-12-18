@@ -4,13 +4,13 @@
 
 const DATA_URL = 'https://mmilker.github.io/vocab-app/widget-words.json'
 
-// The app's Brick colors, light and dark. The widget follows the iPhone's setting.
+// The app's Ocean colors, light and dark. The widget follows the iPhone's setting.
 const HEX = {
-  bg: ['#f7f3ec', '#17130f'],
-  ink: ['#231c17', '#ede4d5'],
-  muted: ['#6d6357', '#a99e8c'],
-  accent: ['#9a3b2e', '#e0826f'],
-  title: ['#8a3327', '#eaa08f'],
+  bg: ['#eef2f6', '#0e131b'],
+  ink: ['#151c27', '#e0e6ee'],
+  muted: ['#596577', '#95a1b2'],
+  accent: ['#2a5b8c', '#86b4e6'],
+  title: ['#25517e', '#a9c8ec'],
 }
 const color = ([light, dark]) => Color.dynamic(new Color(light), new Color(dark))
 const serif = (size, style) => new Font(style ? 'Georgia-' + style : 'Georgia', size)
