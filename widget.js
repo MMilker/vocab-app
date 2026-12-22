@@ -1,5 +1,5 @@
 // Vocab widget for the Scriptable app (free). Paste this whole file into a new script named Vocab.
-// It shows one word a day, in the long home-screen size. A tap shows the whole word.
+// It shows one word a day, in the long home-screen size and in the wide lock-screen size. A tap shows the whole word.
 // The words come from the Vocab site; the last copy is kept on the phone for when there is no internet.
 
 const DATA_URL = 'https://mmilker.github.io/vocab-app/widget-words.json'
@@ -85,6 +85,38 @@ function buildWidget(word) {
   return widget
 }
 
+// The wide lock-screen size (accessoryRectangular): the word, its type and the meaning on 2 lines.
+// The lock screen has no colors: the iPhone paints it, so only white (and a fainter white) is used.
+function buildLockWidget(word) {
+  const widget = new ListWidget()
+  const tomorrow = new Date()
+  tomorrow.setHours(24, 1, 0, 0)
+  widget.refreshAfterDate = tomorrow
+  const white = (alpha) => new Color('#ffffff', alpha)
+  const lock = (parent, string, font, alpha) => {
+    const text = parent.addText(string)
+    text.font = font
+    text.textColor = white(alpha)
+    text.lineLimit = 1
+    return text
+  }
+
+  if (!word) {
+    lock(widget, 'Vocab needs the internet once to get your words.', serif(12), 1).lineLimit = 3
+    return widget
+  }
+  widget.url = URLScheme.forRunningScript()
+
+  const head = widget.addStack()
+  head.bottomAlignContent()
+  lock(head, word.w, serif(16, 'Bold'), 1).minimumScaleFactor = 0.6
+  head.addSpacer(5)
+  lock(head, word.t, serif(11, 'Italic'), 0.75)
+  head.addSpacer()
+  lock(widget, word.m.replace(/\n/g, ' '), serif(12), 1).lineLimit = 2
+  return widget
+}
+
 // The whole word, shown after a tap.
 function wordPage(word) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -109,7 +141,7 @@ const words = await loadWords()
 const word = words.length ? todaysWord(words, new Date()) : undefined
 
 if (config.runsInWidget) {
-  Script.setWidget(buildWidget(word))
+  Script.setWidget(config.widgetFamily === 'accessoryRectangular' ? buildLockWidget(word) : buildWidget(word))
 } else {
   const view = new WebView()
   await view.loadHTML(wordPage(word))
