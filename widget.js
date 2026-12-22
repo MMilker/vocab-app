@@ -78,9 +78,10 @@ function buildWidget(word) {
 
   widget.addSpacer(3)
   addText(widget, word.m.replace(/\n/g, ' '), serif(14), HEX.ink).lineLimit = 2
-  widget.addSpacer()
+  widget.addSpacer(8)
 
   if (word.example) addText(widget, word.example, serif(12.5, 'Italic'), HEX.ink).lineLimit = 2
+  widget.addSpacer()
   return widget
 }
 
