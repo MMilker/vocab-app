@@ -126,7 +126,8 @@ function wordPage(word) {
     ? '<h1>' + esc(word.w) + '</h1><i>' + esc(word.t) + '</i>' +
       part('Meaning', word.m) +
       part('Instead of', word.beats.join(', ')) +
-      part('Example', word.example) +
+      // A show's quote has its own heading just below, so it is not shown twice.
+      part('Example', word.example === '“' + word.line + '”' ? '' : word.example) +
       (word.line ? part(where(word), '“' + word.line + '”') : '') +
       part('Where it comes from', word.origin)
     : '<p>Vocab needs the internet once to get your words.</p>'
