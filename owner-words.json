@@ -2,7 +2,15 @@
  "app": "vocab",
  "kind": "owner-words",
  "version": 1,
- "words": [],
+ "words": [
+  {
+   "id": "perspicacious",
+   "w": "Perspicacious",
+   "t": "adj",
+   "m": "Of acute discernment; having keen insight; mentally perceptive.",
+   "mine": []
+  }
+ ],
  "groups": [],
  "claude": {}
 }
