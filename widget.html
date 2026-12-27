@@ -40,7 +40,9 @@
   var said = document.getElementById('said')
   var box = document.getElementById('code')
   var code = ''
-  fetch('./widget.js', { cache: 'no-cache' })
+  // A new address each time: the app's offline copy finds saved files by address, so a plain './widget.js' could
+  // hand back an old script on a phone that has not updated the app yet.
+  fetch('./widget.js?v=' + Date.now(), { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(); return r.text() })
     .then(function (text) { code = text; button.disabled = false })
     .catch(function () { said.textContent = 'The code did not load. Check the internet and reload this page.' })
