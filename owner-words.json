@@ -8,14 +8,7 @@
    "w": "Perspicacious",
    "t": "adj",
    "m": "Of acute discernment; having keen insight; mentally perceptive.",
-   "mine": []
-  }
- ],
- "groups": [],
- "claude": {
-  "perspicacious": {
-   "at": "2026-12-27T20:03:54.185Z",
-   "example": "Her perspicacious comment about the budget saved us from a costly mistake.",
+   "mine": [],
    "family": [
     {
      "w": "Perspicacity",
@@ -28,12 +21,16 @@
      "m": "in a keenly insightful way"
     }
    ],
+   "example": "Her perspicacious comment about the budget saved us from a costly mistake.",
    "beats": [
     "astute",
     "shrewd",
     "discerning"
    ],
-   "origin": "From Latin perspicax, \"sharp-sighted\", from perspicere, \"to see through\""
+   "origin": "From Latin perspicax, \"sharp-sighted\", from perspicere, \"to see through\"",
+   "filled": "2026-12-27T20:03:54.185Z"
   }
- }
+ ],
+ "groups": [],
+ "claude": {}
 }
