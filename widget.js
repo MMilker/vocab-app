@@ -48,13 +48,19 @@ function addText(parent, string, font, hex) {
   return text
 }
 
-function buildWidget(word) {
+// A blank widget that asks to be redrawn just after midnight, when the word changes.
+function newWidget() {
   const widget = new ListWidget()
-  widget.backgroundColor = color(HEX.bg)
-  widget.setPadding(13, 16, 12, 16)
   const tomorrow = new Date()
   tomorrow.setHours(24, 1, 0, 0)
   widget.refreshAfterDate = tomorrow
+  return widget
+}
+
+function buildWidget(word) {
+  const widget = newWidget()
+  widget.backgroundColor = color(HEX.bg)
+  widget.setPadding(13, 16, 12, 16)
 
   if (!word) {
     const text = addText(widget, 'Vocab needs the internet once to get your words.', serif(14), HEX.ink)
@@ -88,10 +94,7 @@ function buildWidget(word) {
 // The wide lock-screen size (accessoryRectangular): the word, its type and the meaning on 2 lines.
 // The lock screen has no colors: the iPhone paints it, so only white (and a fainter white) is used.
 function buildLockWidget(word) {
-  const widget = new ListWidget()
-  const tomorrow = new Date()
-  tomorrow.setHours(24, 1, 0, 0)
-  widget.refreshAfterDate = tomorrow
+  const widget = newWidget()
   const white = (alpha) => new Color('#ffffff', alpha)
   const lock = (parent, string, font, alpha) => {
     const text = parent.addText(string)
@@ -109,11 +112,14 @@ function buildLockWidget(word) {
 
   const head = widget.addStack()
   head.bottomAlignContent()
-  lock(head, word.w, serif(16, 'Bold'), 1).minimumScaleFactor = 0.6
+  lock(head, word.w, serif(20, 'Bold'), 1).minimumScaleFactor = 0.5
   head.addSpacer(5)
-  lock(head, word.t, serif(11, 'Italic'), 0.75)
+  lock(head, word.t, serif(13, 'Italic'), 0.75)
   head.addSpacer()
-  lock(widget, word.m.replace(/\n/g, ' '), serif(12), 1).lineLimit = 2
+  // A long meaning shrinks a little (down to 0.75) before it is cut off.
+  const meaning = lock(widget, word.m.replace(/\n/g, ' '), serif(14), 1)
+  meaning.lineLimit = 2
+  meaning.minimumScaleFactor = 0.75
   return widget
 }
 
