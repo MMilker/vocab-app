@@ -12,5 +12,28 @@
   }
  ],
  "groups": [],
- "claude": {}
+ "claude": {
+  "perspicacious": {
+   "at": "2026-12-27T20:03:54.185Z",
+   "example": "Her perspicacious comment about the budget saved us from a costly mistake.",
+   "family": [
+    {
+     "w": "Perspicacity",
+     "t": "n",
+     "m": "keen insight"
+    },
+    {
+     "w": "Perspicaciously",
+     "t": "adv",
+     "m": "in a keenly insightful way"
+    }
+   ],
+   "beats": [
+    "astute",
+    "shrewd",
+    "discerning"
+   ],
+   "origin": "From Latin perspicax, \"sharp-sighted\", from perspicere, \"to see through\""
+  }
+ }
 }
