@@ -125,7 +125,7 @@ function buildLockWidget(word, half) {
     plate.layoutVertically()
     plate.backgroundColor = white(0.2)
     plate.cornerRadius = 12
-    plate.setPadding(3, 6, 3, 6)
+    plate.setPadding(2, 4, 2, 4)
     const middle = (string, font, alpha) => {
       const line = plate.addStack()
       line.addSpacer()
@@ -138,7 +138,7 @@ function buildLockWidget(word, half) {
       middle(word.w, serif(20, 'Bold'), 1).minimumScaleFactor = 0.5
       middle(typeName(word.t), serif(15, 'Italic'), 0.85).minimumScaleFactor = 0.75
     } else {
-      const meaning = middle(word.m.replace(/\n/g, ' '), serif(15, 'Bold'), 1)
+      const meaning = middle(word.m.replace(/\n/g, ' '), serif(14, 'Bold'), 1)
       meaning.centerAlignText()
       meaning.lineLimit = 4
       meaning.minimumScaleFactor = 0.7
