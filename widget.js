@@ -123,14 +123,19 @@ function buildLockWidget(word) {
 
   const head = widget.addStack()
   head.bottomAlignContent()
+  head.addSpacer()
   lock(head, word.w, serif(20, 'Bold'), 1).minimumScaleFactor = 0.5
   head.addSpacer(5)
   lock(head, word.t, serif(13, 'Italic'), 0.75)
   head.addSpacer()
-  // A long meaning shrinks a little (down to 0.75) before it is cut off.
-  const meaning = lock(widget, word.m.replace(/\n/g, ' '), serif(14), 1)
+  // The meaning sits in the middle; a long one shrinks a little (down to 0.75) before it is cut off.
+  const row = widget.addStack()
+  row.addSpacer()
+  const meaning = lock(row, word.m.replace(/\n/g, ' '), serif(14), 1)
+  meaning.centerAlignText()
   meaning.lineLimit = 2
   meaning.minimumScaleFactor = 0.75
+  row.addSpacer()
   return widget
 }
 
