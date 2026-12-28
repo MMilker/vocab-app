@@ -98,6 +98,8 @@ function buildWidget(word) {
 // Parameter 1 draws the word and its type, the one with Parameter 2 the meaning, each on a soft rounded plate.
 // Any other Parameter draws all of it, without plates.
 const TYPES = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb' }
+// The lock widget shows the first line of the meaning (only Nihilism has a second one), so that the whole sentence fits.
+const lockMeaning = (word) => word.m.split('\n')[0]
 const typeName = (type) => type.split(',').map((t) => TYPES[t.trim()] || t.trim()).join(', ')
 
 function buildLockWidget(word, half) {
@@ -118,32 +120,42 @@ function buildLockWidget(word, half) {
   widget.url = URLScheme.forRunningScript()
 
   if (half === '1' || half === '2') {
-    // The plate: a stack with a faint white fill and round corners, spacers top and bottom so it fills the widget.
-    // The widget's own padding is taken away (it left about 11 points all round, and the meaning was cut off at 2 lines).
+    // The plate: a stack with a faint white fill and round corners that fills the whole widget. The text sits in its middle.
+    // No spacer is put beside the text: every Spacer keeps at least 8 points, which left too little room for the meaning.
+    // The two fillers (a row and a column holding only a spacer) make the plate as wide and as tall as the widget.
     widget.setPadding(0, 0, 0, 0)
     const plate = widget.addStack()
     plate.layoutVertically()
+    plate.centerAlignContent()
     plate.backgroundColor = white(0.2)
     plate.cornerRadius = 12
     plate.setPadding(2, 4, 2, 4)
-    const middle = (string, font, alpha) => {
-      const line = plate.addStack()
-      line.addSpacer()
-      const text = lock(line, string, font, alpha)
-      line.addSpacer()
+    plate.addStack().addSpacer()
+    const middle = plate.addStack()
+    middle.centerAlignContent()
+    const column = middle.addStack()
+    column.layoutVertically()
+    column.centerAlignContent()
+    const filler = middle.addStack()
+    filler.layoutVertically()
+    filler.addSpacer()
+    const centred = (string, font, alpha) => {
+      const text = lock(column, string, font, alpha)
+      text.centerAlignText()
       return text
     }
-    plate.addSpacer()
     if (half === '1') {
-      middle(word.w, serif(20, 'Bold'), 1).minimumScaleFactor = 0.5
-      middle(typeName(word.t), serif(15, 'Italic'), 0.85).minimumScaleFactor = 0.75
+      centred(word.w, serif(20, 'Bold'), 1).minimumScaleFactor = 0.5
+      centred(typeName(word.t), serif(15, 'Italic'), 0.85).minimumScaleFactor = 0.75
     } else {
-      const meaning = middle(word.m.replace(/\n/g, ' '), serif(14, 'Bold'), 1)
-      meaning.centerAlignText()
-      meaning.lineLimit = 4
-      meaning.minimumScaleFactor = 0.7
+      // Not bold, and the size follows the length of the sentence so that all of it fits (about 8500 square points of
+      // text fit the plate, worked out from the phone's preview 2026-12-28); the longest ones go down to 9.
+      const meaning = lockMeaning(word)
+      const size = Math.round(Math.max(9, Math.min(15, Math.sqrt(8500 / meaning.length))) * 2) / 2
+      const text = centred(meaning, serif(size), 1)
+      text.lineLimit = 6
+      text.minimumScaleFactor = 0.8
     }
-    plate.addSpacer()
     return widget
   }
 
@@ -157,7 +169,7 @@ function buildLockWidget(word, half) {
   // The meaning sits in the middle; a long one shrinks a little (down to 0.75) before it is cut off.
   const row = widget.addStack()
   row.addSpacer()
-  const meaning = lock(row, word.m.replace(/\n/g, ' '), serif(14), 1)
+  const meaning = lock(row, lockMeaning(word), serif(14), 1)
   meaning.centerAlignText()
   meaning.lineLimit = 2
   meaning.minimumScaleFactor = 0.75
