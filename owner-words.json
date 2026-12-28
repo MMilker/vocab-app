@@ -35,14 +35,7 @@
    "w": "Ineffable",
    "t": "adj",
    "m": "Beyond expression in words; unspeakable.",
-   "mine": []
-  }
- ],
- "groups": [],
- "claude": {
-  "ineffable": {
-   "at": "2026-12-28T08:33:45.531Z",
-   "example": "She felt an ineffable sadness as she watched the old house being torn down.",
+   "mine": [],
    "family": [
     {
      "w": "Ineffably",
@@ -55,12 +48,16 @@
      "m": "the quality of being beyond words"
     }
    ],
+   "example": "She felt an ineffable sadness as she watched the old house being torn down.",
    "beats": [
     "indescribable",
     "unspeakable",
     "beyond words"
    ],
-   "origin": "From Latin ineffabilis, \"unutterable\", from in- (not) + effari (to speak out)"
+   "origin": "From Latin ineffabilis, \"unutterable\", from in- (not) + effari (to speak out)",
+   "filled": "2026-12-28T08:33:45.531Z"
   }
- }
+ ],
+ "groups": [],
+ "claude": {}
 }
