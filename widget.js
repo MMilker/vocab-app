@@ -123,6 +123,7 @@ function buildLockWidget(word, half) {
     // The plate: a stack with a faint white fill and round corners that fills the whole widget. The text sits in its middle.
     // No spacer is put beside the text: every Spacer keeps at least 8 points, which left too little room for the meaning.
     // The two fillers (a row and a column holding only a spacer) make the plate as wide and as tall as the widget.
+    // The fillers get a width (the column) or a height (the row) of 0.1 point: a bare filler took 8 points and pushed the text left.
     // A stack also puts a gap between its parts: it is set to 0, or the text sits off the middle and loses height.
     widget.setPadding(0, 0, 0, 0)
     const plate = widget.addStack()
@@ -132,7 +133,9 @@ function buildLockWidget(word, half) {
     plate.cornerRadius = 12
     plate.setPadding(2, 4, 2, 4)
     plate.spacing = 0
-    plate.addStack().addSpacer()
+    const wide = plate.addStack()
+    wide.size = new Size(0, 0.1)
+    wide.addSpacer()
     const middle = plate.addStack()
     middle.spacing = 0
     middle.centerAlignContent()
@@ -143,6 +146,7 @@ function buildLockWidget(word, half) {
     column.centerAlignContent()
     if (half === '1') middle.addSpacer()
     const filler = middle.addStack()
+    filler.size = new Size(0.1, 0)
     filler.layoutVertically()
     filler.addSpacer()
     const centred = (string, font, alpha) => {
