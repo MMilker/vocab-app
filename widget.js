@@ -100,6 +100,14 @@ function buildWidget(word) {
 const TYPES = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb' }
 // The lock widget shows the first line of the meaning (only Nihilism has a second one), so that the whole sentence fits.
 const lockMeaning = (word) => word.m.split('\n')[0]
+// Breaks a sentence into lines of at most `max` letters.
+const lines = (sentence, max) =>
+  sentence.split(' ').reduce((out, next) => {
+    const longer = out.length ? out[out.length - 1] + ' ' + next : ''
+    if (longer && longer.length <= max) out[out.length - 1] = longer
+    else out.push(next)
+    return out
+  }, [])
 const typeName = (type) => type.split(',').map((t) => TYPES[t.trim()] || t.trim()).join(', ')
 
 function buildLockWidget(word, half) {
@@ -121,9 +129,8 @@ function buildLockWidget(word, half) {
 
   if (half === '1' || half === '2') {
     // The plate: a stack with a faint white fill and round corners that fills the whole widget. The text sits in its middle.
-    // No spacer is put beside the text: every Spacer keeps at least 8 points, which left too little room for the meaning.
-    // The two fillers (a row and a column holding only a spacer) make the plate as wide and as tall as the widget.
-    // The fillers get a width (the column) or a height (the row) of 0.1 point: a bare filler took 8 points and pushed the text left.
+    // The fillers (a row, and a column on each side, holding only a spacer) make the plate as wide and as tall as the widget.
+    // They get a height (the row) or a width (the columns) of 0.1 point: a bare filler took 8 points and pushed the text left.
     // A stack also puts a gap between its parts: it is set to 0, or the text sits off the middle and loses height.
     widget.setPadding(0, 0, 0, 0)
     const plate = widget.addStack()
@@ -139,19 +146,25 @@ function buildLockWidget(word, half) {
     const middle = plate.addStack()
     middle.spacing = 0
     middle.centerAlignContent()
-    // A spacer on each side keeps the two margins equal (the same pair for both halves).
-    middle.addSpacer()
+    const filler = () => {
+      const side = middle.addStack()
+      side.size = new Size(0.1, 0)
+      side.layoutVertically()
+      side.addSpacer()
+    }
+    filler()
     const column = middle.addStack()
     column.layoutVertically()
     column.centerAlignContent()
-    middle.addSpacer()
-    const filler = middle.addStack()
-    filler.size = new Size(0.1, 0)
-    filler.layoutVertically()
-    filler.addSpacer()
+    filler()
+    // Every line is its own row between two spacers: inside a stack Scriptable ignores centerAlignText, so a text that wraps
+    // by itself starts each line at the left edge and leaves the rest of the room on the right.
     const centred = (string, font, alpha) => {
-      const text = lock(column, string, font, alpha)
-      text.centerAlignText()
+      const row = column.addStack()
+      row.spacing = 0
+      row.addSpacer()
+      const text = lock(row, string, font, alpha)
+      row.addSpacer()
       return text
     }
     if (half === '1') {
@@ -162,9 +175,8 @@ function buildLockWidget(word, half) {
       // text fit the plate between its two spacers, worked out from the phone's preview 2026-12-28); the longest go down to 8.
       const meaning = lockMeaning(word)
       const size = Math.round(Math.max(8, Math.min(15, Math.sqrt(7200 / meaning.length))) * 2) / 2
-      const text = centred(meaning, serif(size), 1)
-      text.lineLimit = 6
-      text.minimumScaleFactor = 0.8
+      // 270 / size letters of Georgia are at most about 134 points wide, the room between the two spacers of a line.
+      for (const line of lines(meaning, 270 / size)) centred(line, serif(size), 1).minimumScaleFactor = 0.8
     }
     return widget
   }
