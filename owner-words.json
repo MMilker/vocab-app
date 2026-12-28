@@ -39,5 +39,28 @@
   }
  ],
  "groups": [],
- "claude": {}
+ "claude": {
+  "ineffable": {
+   "at": "2026-12-28T08:33:45.531Z",
+   "example": "She felt an ineffable sadness as she watched the old house being torn down.",
+   "family": [
+    {
+     "w": "Ineffably",
+     "t": "adv",
+     "m": "in a way that cannot be put into words"
+    },
+    {
+     "w": "Ineffability",
+     "t": "n",
+     "m": "the quality of being beyond words"
+    }
+   ],
+   "beats": [
+    "indescribable",
+    "unspeakable",
+    "beyond words"
+   ],
+   "origin": "From Latin ineffabilis, \"unutterable\", from in- (not) + effari (to speak out)"
+  }
+ }
 }
