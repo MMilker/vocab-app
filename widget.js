@@ -94,7 +94,9 @@ function buildWidget(word) {
 
 // The wide lock-screen size (accessoryRectangular): the word, its type and the meaning on 2 lines.
 // The lock screen has no colors: the iPhone paints it, so only white (and a fainter white) is used.
-function buildLockWidget(word) {
+// Two wide widgets side by side fill the whole row (a widget cannot be wider than 2 of the row's 4 columns): the one with
+// Parameter 1 draws the word and its type, the one with Parameter 2 the meaning. Any other Parameter draws all of it.
+function buildLockWidget(word, half) {
   const widget = newWidget()
   const white = (alpha) => new Color('#ffffff', alpha)
   const lock = (parent, string, font, alpha) => {
@@ -110,6 +112,28 @@ function buildLockWidget(word) {
     return widget
   }
   widget.url = URLScheme.forRunningScript()
+
+  if (half === '1' || half === '2') {
+    const middle = (string, font, alpha) => {
+      const line = widget.addStack()
+      line.addSpacer()
+      const text = lock(line, string, font, alpha)
+      line.addSpacer()
+      return text
+    }
+    widget.addSpacer()
+    if (half === '1') {
+      middle(word.w, serif(20, 'Bold'), 1).minimumScaleFactor = 0.5
+      middle(word.t, serif(13, 'Italic'), 0.75)
+    } else {
+      const meaning = middle(word.m.replace(/\n/g, ' '), serif(14), 1)
+      meaning.centerAlignText()
+      meaning.lineLimit = 3
+      meaning.minimumScaleFactor = 0.75
+    }
+    widget.addSpacer()
+    return widget
+  }
 
   const head = widget.addStack()
   head.bottomAlignContent()
@@ -163,7 +187,8 @@ const word = words.length ? todaysWord(words, new Date()) : undefined
 
 if (config.runsInWidget) {
   const builders = { accessoryRectangular: buildLockWidget, accessoryCircular: buildSpacerWidget }
-  Script.setWidget((builders[config.widgetFamily] || buildWidget)(word))
+  const half = String(config.widgetParameter || '').trim()
+  Script.setWidget((builders[config.widgetFamily] || buildWidget)(word, half))
 } else {
   const view = new WebView()
   await view.loadHTML(wordPage(word))
