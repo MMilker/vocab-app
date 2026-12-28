@@ -187,7 +187,7 @@ const word = words.length ? todaysWord(words, new Date()) : undefined
 
 if (config.runsInWidget) {
   const builders = { accessoryRectangular: buildLockWidget, accessoryCircular: buildSpacerWidget }
-  const half = String(config.widgetParameter || '').trim()
+  const half = String(args.widgetParameter || '').trim()
   Script.setWidget((builders[config.widgetFamily] || buildWidget)(word, half))
 } else {
   const view = new WebView()
