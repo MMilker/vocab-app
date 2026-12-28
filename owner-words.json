@@ -67,5 +67,21 @@
   }
  ],
  "groups": [],
- "claude": {}
+ "claude": {
+  "salient": {
+   "at": "2026-12-28T15:35:30.443Z",
+   "family": [
+    {
+     "w": "Salience",
+     "t": "n",
+     "m": "the quality of being prominent or important"
+    },
+    {
+     "w": "Saliently",
+     "t": "adv",
+     "m": "in a prominent or noticeable way"
+    }
+   ]
+  }
+ }
 }
