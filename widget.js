@@ -92,10 +92,14 @@ function buildWidget(word) {
   return widget
 }
 
-// The wide lock-screen size (accessoryRectangular): the word, its type and the meaning on 2 lines.
+// The wide lock-screen size (accessoryRectangular): the word, its type (spelled out) and the meaning.
 // The lock screen has no colors: the iPhone paints it, so only white (and a fainter white) is used.
 // Two wide widgets side by side fill the whole row (a widget cannot be wider than 2 of the row's 4 columns): the one with
-// Parameter 1 draws the word and its type, the one with Parameter 2 the meaning. Any other Parameter draws all of it.
+// Parameter 1 draws the word and its type, the one with Parameter 2 the meaning, each on a soft rounded plate.
+// Any other Parameter draws all of it, without plates.
+const TYPES = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb' }
+const typeName = (type) => type.split(',').map((t) => TYPES[t.trim()] || t.trim()).join(', ')
+
 function buildLockWidget(word, half) {
   const widget = newWidget()
   const white = (alpha) => new Color('#ffffff', alpha)
@@ -114,24 +118,30 @@ function buildLockWidget(word, half) {
   widget.url = URLScheme.forRunningScript()
 
   if (half === '1' || half === '2') {
+    // The plate: a stack with a faint white fill and round corners, spacers top and bottom so it fills the widget.
+    const plate = widget.addStack()
+    plate.layoutVertically()
+    plate.backgroundColor = white(0.2)
+    plate.cornerRadius = 12
+    plate.setPadding(4, 6, 4, 6)
     const middle = (string, font, alpha) => {
-      const line = widget.addStack()
+      const line = plate.addStack()
       line.addSpacer()
       const text = lock(line, string, font, alpha)
       line.addSpacer()
       return text
     }
-    widget.addSpacer()
+    plate.addSpacer()
     if (half === '1') {
       middle(word.w, serif(20, 'Bold'), 1).minimumScaleFactor = 0.5
-      middle(word.t, serif(13, 'Italic'), 0.75)
+      middle(typeName(word.t), serif(15, 'Italic'), 0.85).minimumScaleFactor = 0.75
     } else {
-      const meaning = middle(word.m.replace(/\n/g, ' '), serif(14), 1)
+      const meaning = middle(word.m.replace(/\n/g, ' '), serif(15, 'Bold'), 1)
       meaning.centerAlignText()
-      meaning.lineLimit = 3
-      meaning.minimumScaleFactor = 0.75
+      meaning.lineLimit = 4
+      meaning.minimumScaleFactor = 0.7
     }
-    widget.addSpacer()
+    plate.addSpacer()
     return widget
   }
 
@@ -140,7 +150,7 @@ function buildLockWidget(word, half) {
   head.addSpacer()
   lock(head, word.w, serif(20, 'Bold'), 1).minimumScaleFactor = 0.5
   head.addSpacer(5)
-  lock(head, word.t, serif(13, 'Italic'), 0.75)
+  lock(head, typeName(word.t), serif(13, 'Italic'), 0.75)
   head.addSpacer()
   // The meaning sits in the middle; a long one shrinks a little (down to 0.75) before it is cut off.
   const row = widget.addStack()
