@@ -139,12 +139,12 @@ function buildLockWidget(word, half) {
     const middle = plate.addStack()
     middle.spacing = 0
     middle.centerAlignContent()
-    // The word and its type are short, so spacers on both sides centre them; the long meaning needs the width instead.
-    if (half === '1') middle.addSpacer()
+    // A spacer on each side keeps the two margins equal (the same pair for both halves).
+    middle.addSpacer()
     const column = middle.addStack()
     column.layoutVertically()
     column.centerAlignContent()
-    if (half === '1') middle.addSpacer()
+    middle.addSpacer()
     const filler = middle.addStack()
     filler.size = new Size(0.1, 0)
     filler.layoutVertically()
@@ -158,10 +158,10 @@ function buildLockWidget(word, half) {
       centred(word.w, serif(20, 'Bold'), 1).minimumScaleFactor = 0.5
       centred(typeName(word.t), serif(15, 'Italic'), 0.85).minimumScaleFactor = 0.75
     } else {
-      // Not bold, and the size follows the length of the sentence so that all of it fits (about 8500 square points of
-      // text fit the plate, worked out from the phone's preview 2026-12-28); the longest ones go down to 9.
+      // Not bold, and the size follows the length of the sentence so that all of it fits (about 7200 square points of
+      // text fit the plate between its two spacers, worked out from the phone's preview 2026-12-28); the longest go down to 8.
       const meaning = lockMeaning(word)
-      const size = Math.round(Math.max(9, Math.min(15, Math.sqrt(8500 / meaning.length))) * 2) / 2
+      const size = Math.round(Math.max(8, Math.min(15, Math.sqrt(7200 / meaning.length))) * 2) / 2
       const text = centred(meaning, serif(size), 1)
       text.lineLimit = 6
       text.minimumScaleFactor = 0.8
