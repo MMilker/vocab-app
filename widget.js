@@ -133,9 +133,12 @@ function buildLockWidget(word, half) {
     plate.addStack().addSpacer()
     const middle = plate.addStack()
     middle.centerAlignContent()
+    // The word and its type are short, so spacers on both sides centre them; the long meaning needs the width instead.
+    if (half === '1') middle.addSpacer()
     const column = middle.addStack()
     column.layoutVertically()
     column.centerAlignContent()
+    if (half === '1') middle.addSpacer()
     const filler = middle.addStack()
     filler.layoutVertically()
     filler.addSpacer()
