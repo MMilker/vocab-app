@@ -119,11 +119,13 @@ function buildLockWidget(word, half) {
 
   if (half === '1' || half === '2') {
     // The plate: a stack with a faint white fill and round corners, spacers top and bottom so it fills the widget.
+    // The widget's own padding is taken away (it left about 11 points all round, and the meaning was cut off at 2 lines).
+    widget.setPadding(0, 0, 0, 0)
     const plate = widget.addStack()
     plate.layoutVertically()
     plate.backgroundColor = white(0.2)
     plate.cornerRadius = 12
-    plate.setPadding(4, 6, 4, 6)
+    plate.setPadding(3, 6, 3, 6)
     const middle = (string, font, alpha) => {
       const line = plate.addStack()
       line.addSpacer()
