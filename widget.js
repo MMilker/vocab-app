@@ -48,6 +48,16 @@ function addText(parent, string, font, hex) {
   return text
 }
 
+// A line of text in the middle of the widget (its lines are centred too, for when it wraps).
+function addCentered(parent, string, font, hex) {
+  const row = parent.addStack()
+  row.addSpacer()
+  const text = addText(row, string, font, hex)
+  text.centerAlignText()
+  row.addSpacer()
+  return text
+}
+
 // A blank widget that asks to be redrawn just after midnight, when the word changes.
 function newWidget() {
   const widget = new ListWidget()
@@ -77,16 +87,17 @@ function buildWidget(word) {
   widget.addSpacer(7)
   const head = widget.addStack()
   head.bottomAlignContent()
+  head.addSpacer()
   addText(head, word.w, serif(30, 'Bold'), HEX.ink).minimumScaleFactor = 0.5
   head.addSpacer(8)
   addText(head, word.t, serif(13, 'Italic'), HEX.muted)
   head.addSpacer()
 
   widget.addSpacer(3)
-  addText(widget, word.m.replace(/\n/g, ' '), serif(14), HEX.ink).lineLimit = 2
+  addCentered(widget, word.m.replace(/\n/g, ' '), serif(14), HEX.ink).lineLimit = 2
   widget.addSpacer(8)
 
-  if (word.example) addText(widget, word.example, serif(12.5, 'Italic'), HEX.ink).lineLimit = 2
+  if (word.example) addCentered(widget, word.example, serif(12.5, 'Italic'), HEX.ink).lineLimit = 2
   widget.addSpacer()
   return widget
 }
