@@ -1,5 +1,6 @@
 // Vocab widget for the Scriptable app (free). Paste this whole file into a new script named Vocab.
-// It shows one word a day, in the long home-screen size and in the wide lock-screen size. A tap shows the whole word.
+// It shows one word a day, in the long home-screen size and in the wide lock-screen size (with an empty small slot on
+// each side of it, to put it in the middle). A tap shows the whole word.
 // The words come from the Vocab site; the last copy is kept on the phone for when there is no internet.
 
 const DATA_URL = 'https://mmilker.github.io/vocab-app/widget-words.json'
@@ -128,6 +129,14 @@ function buildLockWidget(word) {
   return widget
 }
 
+// The small lock-screen slot (accessoryCircular) stays empty. The wide widget takes 2 of the 4 columns of the lock screen's
+// widget row, so one empty slot on each side puts it exactly under the clock. A tap still shows the word.
+function buildSpacerWidget() {
+  const widget = newWidget()
+  widget.url = URLScheme.forRunningScript()
+  return widget
+}
+
 // The whole word, shown after a tap.
 function wordPage(word) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -153,7 +162,8 @@ const words = await loadWords()
 const word = words.length ? todaysWord(words, new Date()) : undefined
 
 if (config.runsInWidget) {
-  Script.setWidget(config.widgetFamily === 'accessoryRectangular' ? buildLockWidget(word) : buildWidget(word))
+  const builders = { accessoryRectangular: buildLockWidget, accessoryCircular: buildSpacerWidget }
+  Script.setWidget((builders[config.widgetFamily] || buildWidget)(word))
 } else {
   const view = new WebView()
   await view.loadHTML(wordPage(word))
