@@ -36,7 +36,20 @@
    "t": "adj",
    "m": "Worthy of note; pertinent or relevant.",
    "mine": [],
-   "own": true
+   "family": [
+    {
+     "w": "Salience",
+     "t": "n",
+     "m": "the quality of being prominent or important"
+    },
+    {
+     "w": "Saliently",
+     "t": "adv",
+     "m": "in a prominent or noticeable way"
+    }
+   ],
+   "own": true,
+   "filled": "2026-12-28T15:35:30.443Z"
   },
   {
    "id": "ineffable",
@@ -67,21 +80,5 @@
   }
  ],
  "groups": [],
- "claude": {
-  "salient": {
-   "at": "2026-12-28T15:35:30.443Z",
-   "family": [
-    {
-     "w": "Salience",
-     "t": "n",
-     "m": "the quality of being prominent or important"
-    },
-    {
-     "w": "Saliently",
-     "t": "adv",
-     "m": "in a prominent or noticeable way"
-    }
-   ]
-  }
- }
+ "claude": {}
 }
