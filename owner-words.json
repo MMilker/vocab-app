@@ -80,5 +80,19 @@
   }
  ],
  "groups": [],
- "claude": {}
+ "claude": {
+  "perspicacious": {
+   "at": "2026-12-29T04:10:47.320Z",
+   "topics": [
+    "people"
+   ]
+  },
+  "ineffable": {
+   "at": "2026-12-29T04:10:47.320Z",
+   "topics": [
+    "feelings",
+    "things"
+   ]
+  }
+ }
 }
