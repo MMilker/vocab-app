@@ -28,6 +28,9 @@
     "discerning"
    ],
    "origin": "From Latin perspicax, \"sharp-sighted\", from perspicere, \"to see through\"",
+   "topics": [
+    "people"
+   ],
    "filled": "2026-12-27T20:03:54.185Z"
   },
   {
@@ -76,23 +79,13 @@
     "beyond words"
    ],
    "origin": "From Latin ineffabilis, \"unutterable\", from in- (not) + effari (to speak out)",
+   "topics": [
+    "feelings",
+    "things"
+   ],
    "filled": "2026-12-28T08:33:45.531Z"
   }
  ],
  "groups": [],
- "claude": {
-  "perspicacious": {
-   "at": "2026-12-29T04:10:47.320Z",
-   "topics": [
-    "people"
-   ]
-  },
-  "ineffable": {
-   "at": "2026-12-29T04:10:47.320Z",
-   "topics": [
-    "feelings",
-    "things"
-   ]
-  }
- }
+ "claude": {}
 }
