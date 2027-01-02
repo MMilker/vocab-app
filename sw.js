@@ -1,8 +1,8 @@
 // Offline service worker. The build (vite.config.ts) swaps in the file list and a version stamp.
 // Plain JavaScript on purpose: it runs in the browser's background thread, outside the app bundle.
-const VERSION = "1798601886527"
+const VERSION = "1798881603186"
 const CACHE = 'vocab-' + VERSION
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./assets/index-BDlrEe2f.css","./assets/index-BLvzfD7d.js"]
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./assets/index-BstGY8s-.css","./assets/index-B2XFt7vp.js"]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
